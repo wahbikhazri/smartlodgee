@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - SmartLodge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>🏨 SmartLodge</h2></a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#rooms" class="nav-link">Rooms</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Confirmation Section -->
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="confirmation-content">
+                <!-- Success Message -->
+                <div class="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Booking Confirmed!</h1>
+                    <p>Thank you for choosing LodgeSmart. Your reservation has been successfully confirmed.</p>
+                    <div class="confirmation-number">
+                        <span>Confirmation Number:</span>
+                        <strong id="confirmationNumber">LS-2024-001234</strong>
+                    </div>
+                </div>
+
+                <!-- Booking Details -->
+                <div class="booking-details-card">
+                    <h2>Booking Details</h2>
+                    <div class="details-grid">
+
+                        <div class="detail-section">
+                            <h3>Room Information</h3>
+                            <div class="detail-item">
+                                <span class="label">Room Type:</span>
+                                <span class="value" id="roomType">Deluxe Suite</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Check-in:</span>
+                                <span class="value" id="checkinDate">December 15, 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Check-out:</span>
+                                <span class="value" id="checkoutDate">December 17, 2024</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Guests:</span>
+                                <span class="value" id="guestCount">2 Adults</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Nights:</span>
+                                <span class="value" id="nightCount">2 Nights</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3>Payment Information</h3>
+                            <div class="detail-item">
+                                <span class="label">Payment Method:</span>
+                                <span class="value">Payment upon arrival</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Total Amount:</span>
+                                <span class="value" id="totalAmount">Loading...</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Payment Status:</span>
+                                <span class="value" style="color: var(--warning-color);">Pending - Pay on arrival</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What's Next -->
+                <div class="next-steps">
+                    <h2>What's Next?</h2>
+                    <div class="steps-grid">
+                        <div class="step-item">
+                            <div class="step-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Confirmation Email</h3>
+                            <p>You will receive a confirmation email with all booking details within the next few minutes.</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Check-in Instructions</h3>
+                            <p>Check-in is available from 3:00 PM. Please bring a valid ID, your confirmation number, and payment for your stay.</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3>Contact Us</h3>
+                            <p>If you have any questions, please contact us at +1 (555) 123-4567 or info@lodgesmart.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="confirmation-actions">
+                    <button class="btn-primary" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        Print Confirmation
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </button>
+                    <button class="btn-secondary" onclick="sendEmailConfirmation()">
+                        <i class="fas fa-envelope"></i>
+                        Resend Email
+                    </button>
+                </div>
+
+                <!-- Special Offers -->
+                <div class="special-offers">
+                    <h2>Special Offers</h2>
+                    <div class="offers-grid">
+                        <div class="offer-card">
+                            <i class="fas fa-utensils"></i>
+                            <h3>Restaurant Discount</h3>
+                            <p>Get 20% off your first meal at our restaurant</p>
+                            <span class="offer-code">DINE20</span>
+                        </div>
+                        <div class="offer-card">
+                            <i class="fas fa-spa"></i>
+                            <h3>Spa Package</h3>
+                            <p>Relax with our premium spa services</p>
+                            <span class="offer-code">SPA15</span>
+                        </div>
+                        <div class="offer-card">
+                            <i class="fas fa-car"></i>
+                            <h3>Airport Transfer</h3>
+                            <p>Complimentary airport transfer service</p>
+                            <span class="offer-code">TRANSFER</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LodgeSmart</h3>
+                    <p>Your smart choice for comfortable lodging</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#rooms">Rooms</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LodgeSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
